@@ -15,7 +15,7 @@ function Contact() {
           <CopyEmailButton />
         </div>
         <p className="text-body mt-1">
-          Email me about a role or a project. I am available for full-time and freelance work.
+          I am available for full-time and freelance work. Tell me about the role or project.
         </p>
         <div className="mt-5 flex flex-col sm:flex-row">
           <ButtonLink href={`mailto:${siteConfig.email}`}>Email me</ButtonLink>

@@ -25,6 +25,5 @@ export const siteConfig = {
     linkedin: 'https://www.linkedin.com/in/dani-aprilyanto',
   },
   resumePdf: '/resume/resume-dani-aprilyanto.pdf',
-  resumeUpdated: 'November 2026',
   ogImage: '/opengraph-image',
 } as const;

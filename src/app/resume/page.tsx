@@ -44,15 +44,12 @@ export default function ResumePage() {
         ])}
       />
       <div className="section-shell space-y-8 pt-6 pb-10 xl:pt-12 xl:pb-14">
-        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <div>
-            <div className="flex items-center gap-3">
-              <span aria-hidden="true">
-                <DocumentIcon $className="size-9" />
-              </span>
-              <h1 className="section-title">Resume</h1>
-            </div>
-            <p className="text-body mt-3">PDF, updated {siteConfig.resumeUpdated}</p>
+        <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+          <div className="flex items-center gap-3">
+            <span aria-hidden="true">
+              <DocumentIcon $className="size-9" />
+            </span>
+            <h1 className="section-title">Resume</h1>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
             <ButtonLink href={siteConfig.resumePdf} download>

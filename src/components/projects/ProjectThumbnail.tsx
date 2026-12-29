@@ -1,25 +1,24 @@
-import Image from 'next/image';
-import type { Project, Shot } from '@/data/projects';
-import { AseanCardVisual } from './AseanVisual';
-import { HomeLabVisual } from './HomeLabVisual';
+import type { ProjectSlug } from '@/data/projects';
+import AseanThumbnail from './thumbnails/AseanThumbnail';
+import EReportThumbnail from './thumbnails/EReportThumbnail';
+import HomeLabThumbnail from './thumbnails/HomeLabThumbnail';
+import KinerjaPlusThumbnail from './thumbnails/KinerjaPlusThumbnail';
+import NexArtaThumbnail from './thumbnails/NexArtaThumbnail';
+import SimObeThumbnail from './thumbnails/SimObeThumbnail';
 
-function ScreenThumbnail({ shot }: { shot: Shot }) {
-  return (
-    <div className="bg-slate-200 p-4 sm:p-5 dark:bg-neutral-800">
-      {/* sizes asks for about 1.5x the drawn width: the small interface text blurs at 1x. */}
-      <Image
-        {...shot}
-        alt={shot.alt}
-        sizes="(min-width: 80rem) 800px, (min-width: 48rem) 65vw, 120vw"
-        className="aspect-[16/10] h-auto w-full rounded-lg object-contain"
-      />
-    </div>
-  );
-}
+// Illustrations for the cards only. Project pages show the real screens.
+const thumbnails: Record<ProjectSlug, React.ComponentType> = {
+  'asean-youth-carbon-bank': AseanThumbnail,
+  nexarta: NexArtaThumbnail,
+  kinerjaplus: KinerjaPlusThumbnail,
+  'sim-obe': SimObeThumbnail,
+  'e-report-erenos': EReportThumbnail,
+  'home-lab': HomeLabThumbnail,
+};
 
-function ProjectThumbnail({ project }: { project: Project }) {
-  if (project.thumbnail) return <ScreenThumbnail shot={project.thumbnail} />;
-  return project.slug === 'home-lab' ? <HomeLabVisual isThumbnail /> : <AseanCardVisual />;
+function ProjectThumbnail({ slug }: { slug: ProjectSlug }) {
+  const Thumbnail = thumbnails[slug];
+  return <Thumbnail />;
 }
 
 export default ProjectThumbnail;

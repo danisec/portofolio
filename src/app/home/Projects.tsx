@@ -15,12 +15,12 @@ function ProjectCard({ project, wide }: { project: Project; wide: boolean }) {
   return (
     <article
       className={clsx(
-        'card-surface relative flex h-full flex-col overflow-hidden transition-colors hover:border-slate-400 dark:hover:border-neutral-600',
+        'card-surface group relative flex h-full flex-col overflow-hidden transition-colors hover:border-slate-400 dark:hover:border-neutral-600',
         // Matches the width of one paired card below: half the grid, less half the gap and the border.
         wide && 'xl:grid xl:grid-cols-[calc(50%-13px)_minmax(0,1fr)]',
       )}
     >
-      <ProjectThumbnail project={project} />
+      <ProjectThumbnail slug={project.slug} />
 
       <div
         className={clsx(

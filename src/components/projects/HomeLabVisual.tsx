@@ -28,17 +28,14 @@ const paths = [
     steps: [
       { title: 'Me', text: 'Laptop or phone, anywhere' },
       { title: 'Private network', text: 'Or single sign-on in a browser' },
-      { title: 'All nine systems', text: 'For my account only' },
+      { title: 'All eleven systems', text: 'For my account only' },
     ],
   },
 ];
 
-export function HomeLabVisual({ isThumbnail }: { isThumbnail?: boolean }) {
+export function HomeLabVisual() {
   return (
-    <VisualTile
-      alt="Home lab: nine systems on one server. The media server is stopped and the other eight are running"
-      isThumbnail={isThumbnail}
-    >
+    <VisualTile alt="Home lab: nine of the eleven systems on one server. The media server is stopped and the other eight shown are running">
       <div className="-mx-2 w-[calc(100%+1rem)] max-w-136 shrink-0 space-y-3 @xs:mx-0 @xs:w-full">
         <div className="grid grid-cols-3 gap-1 rounded-xl border border-slate-600 p-1.5 @xs:gap-2 @xs:p-2 @md:gap-3 @md:p-3 dark:border-neutral-400">
           {systems.map(({ name, running }) => (
@@ -60,7 +57,9 @@ export function HomeLabVisual({ isThumbnail }: { isThumbnail?: boolean }) {
             </div>
           ))}
         </div>
-        <p className="text-sm font-medium">One stopped, eight still running</p>
+        <p className="text-sm font-medium">
+          Nine of eleven systems shown: one stopped, eight running
+        </p>
       </div>
     </VisualTile>
   );

@@ -33,7 +33,6 @@ export interface Project {
   problem: string;
   built: string[];
   result: string;
-  thumbnail?: Shot;
   mainShot?: Shot;
   gallery?: { desktop: Shot; mobile?: Shot };
 }
@@ -66,11 +65,6 @@ const simObeScores = image(
   'SIM-OBE redesign: four learning outcomes with a marker showing where each score falls in the bands',
 );
 
-// The two screens above are 2304x1216. Thumbnails use copies with the page background continued to 16:10.
-const kinerjaplusThumbnail = image('kinerjaplus-ranking-thumb', 2304, 1440, kinerjaplusRanking.alt);
-
-const simObeThumbnail = image('sim-obe-scores-thumb', 2304, 1440, simObeScores.alt);
-
 const kinerjaplusComparison = image(
   'kinerjaplus-comparison',
   2304,
@@ -99,7 +93,7 @@ const projects: Project[] = [
     kind: 'Full-stack web application',
     period: 'Jul to Sep 2026',
     summary:
-      'Young people across ASEAN earn points for green actions and redeem them for rewards. I built the member app, the staff panel and the API, with QR check-in at events and a page that finds accounts farming points.',
+      'Young people across ASEAN earn points for green actions and redeem them for rewards. I built the member app, the staff panel and the API behind them.',
     stack: ['React', 'TypeScript', 'Fastify', 'Prisma', 'PostgreSQL'],
     readLabel: 'Read about ASEAN Youth Carbon Bank',
     links: [
@@ -111,13 +105,13 @@ const projects: Project[] = [
     ],
     note: 'Account required',
     problem:
-      'Members needed a way to earn and redeem points for green actions. The operations team needed tools to run events, rewards and payments.',
+      'Points can be traded for rewards, which makes fake accounts tempting. The operations team also needed one place to run events, orders and payments.',
     built: [
-      'A member app with a points wallet, shop, community and events. Members check in with a QR ticket.',
-      'A staff panel for events, orders, payments and the points ledger. Its fraud page groups accounts that share a device or IP address. Staff decide which points to take back, one redemption at a time.',
+      'A member app with a wallet that tracks every point, a shop, a community, and events with QR check-in.',
+      'A staff panel for events, orders, payments and the points ledger. Its fraud page groups accounts that share a device or IP address, and staff decide which points to take back.',
     ],
     result:
-      'Live at aseanyouthcarbonbank.com. More than 200 automated test files check each change. Database backups run daily and are kept for 14 days.',
+      'The platform is live. More than 200 automated test files check each change, and daily database backups are kept for 14 days.',
     gallery: {
       desktop: image(
         'asean-fraud-review',
@@ -133,20 +127,20 @@ const projects: Project[] = [
     kind: 'Personal project',
     period: 'May 2026 to now',
     summary:
-      'Photograph a receipt and it becomes a categorized transaction. The app explains spending in plain language, and users can bring their own OpenAI, Anthropic or Google key.',
+      'Photograph a receipt and it becomes a categorized transaction. Made for small business owners in Indonesia who want to see where their money goes.',
     stack: ['React', 'TypeScript', 'Node.js', 'PostgreSQL'],
     readLabel: 'Read about NexArta',
     links: [{ label: 'Open nexarta.id', href: 'https://nexarta.id', primary: true }],
     note: 'Free account available',
     problem:
-      'Typing in every receipt by hand takes time, and raw numbers do not explain where the money went.',
+      'Busy owners have little time to type in every receipt, and raw numbers do not explain what changed.',
     built: [
-      'A receipt scanner that fills in merchant, amount and category.',
-      'Budgets, savings goals, reports to export and two-factor login. Users can connect their own AI provider.',
+      'A scanner that reads the merchant, amount and category from a photo, then lets the user check them before saving.',
+      'Spending explained in plain language, with the reasoning behind each conclusion. Users can connect their own OpenAI, Anthropic or Google key.',
+      'Budgets, savings goals, reports to export and two-factor login.',
     ],
     result:
-      'Live at nexarta.id with subscription billing, several currencies, and English and Indonesian versions.',
-    thumbnail: nexartaTransactions,
+      'The app is live with subscription billing, several currencies, and English and Indonesian versions. It can be installed on a phone.',
     gallery: {
       desktop: nexartaTransactions,
       mobile: image(
@@ -163,7 +157,7 @@ const projects: Project[] = [
     kind: 'Thesis project',
     period: 'Sep 2023 to Jul 2024',
     summary:
-      'Teachers are scored by themselves, their peers and their supervisor. The app flags weightings that contradict each other, then sends results through approval.',
+      'Teachers are scored by themselves, their peers and their supervisor. The app turns those scores into one ranking and shows the weight of every criterion.',
     stack: ['Laravel', 'MySQL', 'Tailwind CSS'],
     readLabel: 'Read about KinerjaPlus',
     links: [{ label: 'View code', href: 'https://github.com/danisec/kinerjaplus' }],
@@ -172,13 +166,12 @@ const projects: Project[] = [
       'Registered in Indonesia in 2025 as a computer program. Created with my thesis supervisor, held by Universitas Pembangunan Jaya.',
     problem: "Paper appraisals were subjective and could rest on one manager's opinion.",
     built: [
-      'Assessment from three sides: the teacher, their peers and their supervisor.',
-      'Weighting with the Analytical Hierarchy Process, an approval step, and access rules for eight staff roles.',
+      'Weighting with the Analytical Hierarchy Process: criteria are compared in pairs, and comparisons that contradict each other are flagged before results are accepted.',
+      'An approval step for school leaders and the foundation, and separate access for eight staff roles.',
     ],
     result:
-      'A ranking that shows the weight behind each criterion. Weightings that contradict each other are flagged before results are accepted.',
+      'School leaders get a ranking they can explain, and can compare performance across academic periods.',
     mainShot: kinerjaplusComparison,
-    thumbnail: kinerjaplusThumbnail,
     gallery: {
       desktop: kinerjaplusRanking,
       mobile: image(
@@ -192,24 +185,23 @@ const projects: Project[] = [
   {
     slug: 'sim-obe',
     title: 'SIM-OBE',
-    kind: 'Full-stack developer',
+    kind: 'Full-stack web application',
     period: 'Jul to Aug 2024',
     summary:
-      'Shows whether university courses deliver the outcomes accreditation asks for. Staff import grades from Excel, and a failed import leaves nothing half-saved.',
+      'Shows whether university courses deliver the outcomes accreditation asks for, using grades that staff import from Excel.',
     stack: ['Laravel', 'MySQL', 'Tailwind CSS'],
     readLabel: 'Read about SIM-OBE',
     links: [],
     note: 'The app is private.',
     problem:
-      'Reviewers want evidence that each course delivers its learning outcomes. In spreadsheets, every score is calculated and checked by hand.',
+      'Reviewers want evidence that each course teaches what it promises. In spreadsheets, every score is calculated and checked by hand.',
     built: [
-      'Staff link courses to outcomes and set how much each assessment counts.',
-      'Grades come in from Excel. If an import fails, nothing is half-saved.',
+      'A map from courses to program outcomes, with weights for participation, projects, assignments, quizzes and exams.',
+      'A bulk import that validates the file. If anything fails, no partial data is saved.',
     ],
     result:
-      'The app calculates a score for each outcome and places it in a band, from exemplary to unsatisfactory.',
+      'Staff no longer calculate outcome scores by hand. Each score lands in a band, from exemplary to unsatisfactory, so reviewers can read it at a glance.',
     mainShot: simObeCourseMap,
-    thumbnail: simObeThumbnail,
     gallery: {
       desktop: simObeScores,
     },
@@ -220,18 +212,18 @@ const projects: Project[] = [
     kind: 'Internship at Sekolah Erenos',
     period: 'Mar to Aug 2023',
     summary:
-      'Grades, attendance and conduct go in once and come out as a print-ready A4 report card. I also trained the teachers and staff who used it.',
+      'Teachers enter grades, attendance and conduct once. The app turns them into a finished report card for each student.',
     stack: ['Laravel', 'MySQL', 'Tailwind CSS'],
     readLabel: 'Read about E-Report Erenos',
     links: [],
     note: 'The app is private.',
-    problem: 'The school recorded student performance on paper.',
+    problem: 'The school kept its records on paper, so every report was compiled by hand.',
     built: [
-      'Student records, schedules, attendance and grades in one app, with separate access for administrators, teachers and students.',
-      'A report card built from those records, then training for the teachers and staff who used it.',
+      'One app for student records, schedules, daily attendance and scores, with separate access for administrators, teachers and students.',
+      'Charts of enrollment, average scores and attendance for school leaders.',
+      'I gathered requirements with the academic and IT teams, then trained the people who use it.',
     ],
-    result: 'Report cards export as print-ready A4 PDFs, so nobody has to compile them by hand.',
-    thumbnail: eReportPrint,
+    result: 'Reports export as print-ready A4 PDFs, with no manual compiling.',
     mainShot: eReportPrint,
     gallery: {
       desktop: image(
@@ -254,18 +246,18 @@ const projects: Project[] = [
     kind: 'Personal infrastructure',
     period: 'Jun 2025 to now',
     summary:
-      'Nine isolated systems on one physical server host my apps, files, documents and DNS. I reach them over an encrypted private network, with no inbound ports open to the internet.',
+      'Eleven isolated systems on one physical server run my apps, files, documents and DNS, with no inbound ports open to the internet.',
     stack: ['Proxmox', 'Docker', 'Ansible', 'Ubuntu Server'],
     readLabel: 'Read about the home lab',
     links: [],
     problem:
       'I wanted to replace paid cloud subscriptions and get daily practice running real systems.',
     built: [
-      'Nine isolated systems with a strict firewall, single sign-on, shared storage and a private app registry.',
-      'Ansible sets up new systems the same way each time.',
+      'A strict firewall that allows only the traffic each service needs, plus single sign-on, shared storage and a private app registry.',
+      'Setup scripts in Ansible, so every new machine is configured the same way.',
     ],
     result:
-      'Files, documents, apps and DNS run on hardware I control. When one system stops, the others keep running.',
+      'Hardware I own replaces those subscriptions. When one system stops, the others keep running.',
   },
 ];
 

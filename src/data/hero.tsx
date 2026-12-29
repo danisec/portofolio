@@ -8,7 +8,7 @@ const data = {
   proofPoints: [
     'Five web apps since 2023, from school report cards to a finance app that reads receipts.',
     'Six months at BuildWithAngga on Next.js course projects and Laravel refactoring.',
-    'My own server: nine isolated systems, reached without open inbound ports.',
+    'My own server: eleven isolated systems, reached without open inbound ports.',
   ],
 };
 

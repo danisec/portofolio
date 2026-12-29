@@ -1,9 +1,11 @@
+import { useId } from 'react';
+
 function NextjsStack({
   $className = '',
   $width = '32',
   $height = '32',
-  $fillColor = '',
-  $stopColor = '',
+  $fillColor = 'currentColor',
+  $stopColor = 'var(--background)',
 }: {
   $className?: string;
   $width?: string;
@@ -11,6 +13,10 @@ function NextjsStack({
   $fillColor?: string;
   $stopColor?: string;
 }) {
+  const id = useId();
+  const legId = `${id}-leg`;
+  const stemId = `${id}-stem`;
+
   return (
     <>
       <svg
@@ -27,15 +33,12 @@ function NextjsStack({
         />
         <path
           d="M83.06 87.511L38.4122 29.9996H30V69.983H36.7298V38.546L77.7773 91.5803C79.6294 90.3405 81.394 88.9804 83.06 87.511Z"
-          fill="url(#paint0_linear_790_2962)"
+          fill={`url(#${legId})`}
         />
-        <path
-          d="M70.5558 29.9996H63.8892V69.9996H70.5558V29.9996Z"
-          fill="url(#paint1_linear_790_2962)"
-        />
+        <path d="M70.5558 29.9996H63.8892V69.9996H70.5558V29.9996Z" fill={`url(#${stemId})`} />
         <defs>
           <linearGradient
-            id="paint0_linear_790_2962"
+            id={legId}
             x1="60.5555"
             y1="64.7219"
             x2="80.2778"
@@ -46,7 +49,7 @@ function NextjsStack({
             <stop offset="1" stopColor={$stopColor} stopOpacity="0" />
           </linearGradient>
           <linearGradient
-            id="paint1_linear_790_2962"
+            id={stemId}
             x1="67.2225"
             y1="29.9996"
             x2="67.1109"

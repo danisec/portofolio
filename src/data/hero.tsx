@@ -1,25 +1,14 @@
-interface DataItem {
-  image: string;
-  alt: string;
-  name: string;
-  role: string;
-  headline: string;
-  subheadline: string;
-  proofPoints: string[];
-}
-
-const data: DataItem = {
+const data = {
   image: '/images/profile/dani.webp',
   alt: 'Portrait of Dani Aprilyanto',
-  name: 'Dani Aprilyanto',
-  role: 'Full-Stack Web Developer',
-  headline: 'I build reliable web products that stay fast, secure, and maintainable in production.',
+  headline: 'I turn paperwork into working software.',
+  headlineHighlight: 'working software',
   subheadline:
-    'From Laravel backends to React and Next.js frontends, I turn requirements into dependable systems that real users rely on every day.',
+    'Report cards, teacher evaluations, accreditation spreadsheets, shopping receipts. I build the web apps that replace them with Laravel, React and Next.js, then deploy and run them.',
   proofPoints: [
-    '3 years shipping production apps: school administration platforms, OBE curriculum systems, and developer learning tools.',
-    'Comfortable across the stack: API design, database modeling, and responsive UI delivery.',
-    'GPA 3.61 Informatics graduate with a shipped final project (KinerjaPlus) used for real evaluations.',
+    'Five web apps since 2023, from school report cards to a finance app that reads receipts.',
+    'Six months at BuildWithAngga on Next.js course projects and Laravel refactoring.',
+    'My own server: nine isolated systems, reached without open inbound ports.',
   ],
 };
 

@@ -1,73 +1,69 @@
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
+import hero from '@/data/hero';
 import { siteConfig } from '@/lib/site';
 
-export const alt = `${siteConfig.name} — ${siteConfig.role}`;
+export const alt = siteConfig.title;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-export default function OpengraphImage() {
+const assets = join(process.cwd(), 'src/assets');
+
+export default async function OpengraphImage() {
+  const [regular, semibold, portrait] = await Promise.all([
+    readFile(join(assets, 'fonts/inter-latin-400-normal.woff')),
+    readFile(join(assets, 'fonts/inter-latin-600-normal.woff')),
+    // JPEG copy of the profile photo: the image renderer cannot decode WebP.
+    readFile(join(assets, 'dani-share.jpg'), 'base64'),
+  ]);
+
   return new ImageResponse(
     <div
       style={{
-        height: '100%',
         width: '100%',
+        height: '100%',
         display: 'flex',
-        flexDirection: 'column',
+        alignItems: 'center',
         justifyContent: 'space-between',
-        backgroundColor: '#09090b',
-        backgroundImage:
-          'radial-gradient(circle at 20% 15%, rgba(59,130,246,0.28), transparent 45%), radial-gradient(circle at 82% 88%, rgba(16,185,129,0.22), transparent 45%)',
-        padding: '72px 80px',
+        padding: 80,
+        backgroundColor: '#ffffff',
+        color: '#0f172a',
+        fontFamily: 'Inter',
       }}
     >
-      <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-        <div
-          style={{
-            width: 14,
-            height: 14,
-            borderRadius: 9999,
-            backgroundColor: '#10b981',
-          }}
-        />
-        <span style={{ color: '#a1a1aa', fontSize: 26, letterSpacing: 0.5 }}>
-          {siteConfig.location}
-        </span>
-      </div>
-
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', width: 600 }}>
+        <span style={{ fontSize: 32, fontWeight: 600 }}>{siteConfig.name}</span>
         <span
           style={{
-            color: '#ffffff',
-            fontSize: 76,
-            fontWeight: 700,
-            lineHeight: 1.05,
-            letterSpacing: -1.5,
+            marginTop: 20,
+            fontSize: 56,
+            fontWeight: 600,
+            lineHeight: 1.1,
+            letterSpacing: -1.2,
           }}
         >
-          {siteConfig.name}
+          {hero.headline}
         </span>
-        <span style={{ color: '#60a5fa', fontSize: 40, fontWeight: 500 }}>{siteConfig.role}</span>
-        <span
-          style={{
-            color: '#a1a1aa',
-            fontSize: 28,
-            lineHeight: 1.45,
-            maxWidth: 920,
-          }}
-        >
-          Laravel · React · Next.js — production-ready web products that stay fast, secure, and
-          maintainable.
+        <span style={{ marginTop: 28, fontSize: 28, color: '#334155' }}>{siteConfig.role}</span>
+        <span style={{ marginTop: 16, fontSize: 28, color: '#155dfc' }}>
+          {siteConfig.url.replace(/^https?:\/\//, '')}
         </span>
       </div>
-
-      <div
-        style={{ display: 'flex', alignItems: 'center', gap: 24, color: '#71717a', fontSize: 24 }}
-      >
-        <span>{siteConfig.url.replace(/^https?:\/\//, '')}</span>
-        <span style={{ color: '#3f3f46' }}>|</span>
-        <span>github.com/danisec</span>
-      </div>
+      <img
+        src={`data:image/jpeg;base64,${portrait}`}
+        alt=""
+        width={380}
+        height={470}
+        style={{ borderRadius: 16 }}
+      />
     </div>,
-    { ...size },
+    {
+      ...size,
+      fonts: [
+        { name: 'Inter', data: regular, weight: 400 },
+        { name: 'Inter', data: semibold, weight: 600 },
+      ],
+    },
   );
 }

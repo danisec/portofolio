@@ -1,36 +1,34 @@
-'use client';
-
-import clsx from 'clsx';
-import Navbar from '@/components/organisms/Navbar';
-import NavbarMobile from '@/components/organisms/NavbarMobile';
-import Aside from '@/components/organisms/Aside';
+import SocialLinks from '@/components/molecules/SocialLinks';
+import Footer from '@/components/organisms/Footer';
+import Header from '@/components/organisms/Header';
+import Sidebar from '@/components/organisms/Sidebar';
+import TabBar from '@/components/organisms/TabBar';
 
 function SiteShell({ children }: { children: React.ReactNode }) {
   return (
-    <div
-      className={clsx(
-        ['mx-auto w-full'],
-        ['2xl:grid 2xl:grid-cols-[13rem_minmax(0,1fr)_13rem]'],
-        ['items-start'],
-      )}
-    >
-      <div className={clsx(['sticky top-0'], ['hidden h-dvh 2xl:block'])}>
-        <div className={clsx(['h-full border-r border-zinc-200 dark:border-zinc-800'])}>
-          <Navbar />
+    <>
+      <div className="lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:items-start 2xl:grid-cols-[13rem_minmax(0,1fr)_13rem]">
+        <div className="sticky top-0 hidden h-dvh overflow-y-auto border-r border-zinc-200 lg:block dark:border-zinc-800">
+          <Sidebar />
         </div>
+
+        <div className="flex min-h-dvh min-w-0 flex-col">
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </div>
+
+        <aside
+          aria-label="Profiles"
+          className="sticky top-0 hidden h-dvh flex-col justify-center gap-4 border-l border-zinc-200 px-4 2xl:flex dark:border-zinc-800"
+        >
+          <p className="text-muted text-sm font-semibold">Connect</p>
+          <SocialLinks />
+        </aside>
       </div>
 
-      <div className={clsx(['w-full min-w-0'])}>
-        {children}
-        <NavbarMobile />
-      </div>
-
-      <div className={clsx(['sticky top-0'], ['hidden h-dvh 2xl:block'])}>
-        <div className={clsx(['h-full border-l border-zinc-200 dark:border-zinc-800'])}>
-          <Aside />
-        </div>
-      </div>
-    </div>
+      <TabBar />
+    </>
   );
 }
 

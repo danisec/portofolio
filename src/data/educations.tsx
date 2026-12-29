@@ -1,14 +1,19 @@
+export interface Certificate {
+  name: string;
+  issuer: string;
+  issued: string;
+  image: { src: string; width: number; height: number; alt: string };
+  source: { label: string; url: string };
+}
+
 interface EducationItem {
   id: string;
   institution: string;
   logo: string;
-  alt: string;
   title: string;
   period: string;
-  studyType: string;
-  gpa?: string;
   summary: string;
-  focusAreas: string[];
+  certificate?: Certificate;
 }
 
 const educations: EducationItem[] = [
@@ -16,36 +21,88 @@ const educations: EducationItem[] = [
     id: 'upj',
     institution: 'Universitas Pembangunan Jaya',
     logo: '/images/logo/upj.png',
-    alt: 'UPJ Logo',
-    title: 'Informatics',
-    period: 'Sep 2020 — Sep 2024',
-    studyType: 'Bachelor Degree',
-    gpa: '3.61',
+    title: "Informatics, bachelor's degree",
+    period: '2020 to 2024',
     summary:
-      'Computer science degree applied in the field, capped by building and deploying academic administration systems for a real school (Erenos) as professional work and final project. Thesis: web-based decision support with the Analytical Hierarchy Process for teacher performance evaluation, the basis of the KinerjaPlus platform.',
-    focusAreas: [
-      'Engineering foundations: data structures & algorithms, OOP, operating systems, and computer networks.',
-      'Database design and optimization with SQL, backed by human-computer interaction coursework for user-centered thinking.',
-      'Software engineering process: SDLC, use cases, UML (sequence and class diagrams), and effort estimation.',
-      'Applied delivery: PHP web engineering from coursework, extended with Laravel and Git through real school projects.',
-    ],
+      'GPA 3.61 of 4.00. My thesis applied the Analytical Hierarchy Process to teacher evaluation and became KinerjaPlus, registered in 2025 as a copyrighted computer program.',
   },
   {
     id: 'hacktiv8',
     institution: 'Hacktiv8',
     logo: '/images/logo/hacktiv8.png',
-    alt: 'Hacktiv8 Logo',
-    title: 'React and React Native Front-End Developer',
-    period: 'Aug 2022 — Dec 2022',
-    studyType: 'Bootcamp',
+    title: 'React and React Native, independent study',
+    period: 'Aug to Dec 2022',
     summary:
-      'Intensive 5-month frontend bootcamp covering the React ecosystem end-to-end from ES6 fundamentals and component styling to React Native and Redux completed with graduation certification.',
-    focusAreas: [
-      'Modern JavaScript (ES6): syntax upgrades, module organization, and built-in APIs for asynchronous data handling.',
-      'Component styling systems: CSS Modules, Styled Components, and Emotion, with a design-to-application workflow.',
-      'State management with Redux and Redux Thunk middleware, plus SPA and server-side rendering concepts.',
-      'React Native with Expo: layouts, screen navigation, forms, third-party components, and data fetching.',
-    ],
+      "A 1,062-hour program under Kampus Merdeka, Indonesia's national student program. It covered modern JavaScript, React, Redux, React Native and server-side rendering with Next.js.",
+    certificate: {
+      name: 'React and React Native Basics',
+      issuer: 'Hacktiv8 and Kampus Merdeka',
+      issued: 'Dec 2022',
+      image: {
+        src: '/images/certificates/hacktiv8-react-native.webp',
+        width: 1800,
+        height: 1274,
+        alt: 'Kampus Merdeka certificate, in Indonesian, for completing React and React Native Basics at Hacktiv8 from 18 August to 16 December 2022',
+      },
+      source: {
+        label: 'Open the original on GitHub',
+        url: 'https://github.com/danisec/hacktiv8-react/blob/main/6.%20Certificate/Graduation%20Certification.pdf',
+      },
+    },
+  },
+];
+
+function freeCodeCampCertificate(name: string, slug: string, issued: string, date: string) {
+  return {
+    name,
+    issuer: 'freeCodeCamp',
+    issued,
+    image: {
+      src: `/images/certificates/${slug}.webp`,
+      width: 1800,
+      height: 1189,
+      alt: `freeCodeCamp certificate for completing ${name} on ${date}, about 300 hours of work`,
+    },
+    source: {
+      label: 'Verify on freeCodeCamp',
+      url: `https://www.freecodecamp.org/certification/fcc0951f900-06f3-450e-86b8-6a6f5e3f9f30/${slug}`,
+    },
+  };
+}
+
+export const certificates: Certificate[] = [
+  freeCodeCampCertificate(
+    'Front-End Development Libraries',
+    'front-end-development-libraries',
+    'Jan 2023',
+    'January 3, 2023',
+  ),
+  freeCodeCampCertificate(
+    'JavaScript Algorithms and Data Structures',
+    'javascript-algorithms-and-data-structures',
+    'Dec 2022',
+    'December 27, 2022',
+  ),
+  freeCodeCampCertificate(
+    'Responsive Web Design',
+    'responsive-web-design',
+    'Jul 2022',
+    'July 9, 2022',
+  ),
+  {
+    name: 'Networking Essentials',
+    issuer: 'Cisco Networking Academy',
+    issued: 'May 2022',
+    image: {
+      src: '/images/certificates/networking-essentials.webp',
+      width: 1800,
+      height: 1273,
+      alt: 'Cisco Networking Academy certificate for completing Networking Essentials, dated 25 May 2022',
+    },
+    source: {
+      label: 'Open the original on Google Drive',
+      url: 'https://drive.google.com/file/d/1ayf8gPpRohF1GcPjFl9uJT7goYLJOpa9/view',
+    },
   },
 ];
 

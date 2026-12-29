@@ -98,7 +98,7 @@ docker compose up -d --build
   - **images**: Contains the images.
     - **logo**: Contains the logo images.
     - **profile**: Contains the profile images.
-    - **showcase**: Contains the showcase images.
+    - **projects**: Contains the project screenshots.
   - **resume**: Contains the resume files.
 - **src**: Contains the source code.
   - **components**: Contains the components.

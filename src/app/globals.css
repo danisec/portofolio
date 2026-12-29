@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-inter: var(--font-inter);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   --breakpoint-xs: 20rem;
   --breakpoint-sx: 22.5rem;
@@ -16,15 +16,6 @@
   --breakpoint-5xl: 160rem;
   --breakpoint-6xl: 192rem;
   --breakpoint-7xl: 256rem;
-
-  @keyframes scroll-left {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
-  }
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -32,12 +23,8 @@
 :root {
   --background: #ffffff;
   --foreground: #0f172a;
-  --surface-1: #f8fafc;
-  --surface-2: #f1f5f9;
-  --border-subtle: #e2e8f0;
   --focus-ring: #2563eb;
-  --muted-foreground: #475569;
-  --content-max: 72rem;
+  --header-height: 4.25rem;
   --grid-line: rgb(15 23 42 / 0.04);
   --glow: rgb(37 99 235 / 0.1);
 }
@@ -45,27 +32,30 @@
 .dark {
   --background: #0a0a0a;
   --foreground: #f5f5f5;
-  --surface-1: #171717;
-  --surface-2: #262626;
-  --border-subtle: #3f3f46;
   --focus-ring: #60a5fa;
-  --muted-foreground: #a3a3a3;
   --grid-line: rgb(255 255 255 / 0.08);
   --glow: rgb(96 165 250 / 0.12);
 }
 
 html {
   scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+/* Reserving the gutter keeps the page from shifting when the scrollbar disappears. */
+html:has(dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: 'Inter', sans-serif;
   line-height: 1.6;
-  transition:
-    background 0.3s ease,
-    color 0.3s ease;
 }
 
 body::before {
@@ -83,111 +73,48 @@ body::before {
     44px 44px,
     44px 44px;
   mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 100%);
 }
 
-.animate-scroll {
-  display: flex;
-  white-space: nowrap;
-  animation: scroll-left 24s linear infinite;
-}
+@layer base {
+  a[href],
+  button:not(:disabled) {
+    cursor: pointer;
+  }
 
-.section-shell {
-  @apply mx-auto w-full px-4 sm:px-8 lg:px-10;
-}
-
-.section-eyebrow {
-  @apply text-sm font-medium tracking-wide text-slate-600 uppercase dark:text-neutral-400;
-}
-
-.section-title {
-  @apply text-2xl font-semibold text-balance lg:text-3xl;
-}
-
-.section-description {
-  @apply text-base leading-relaxed text-slate-700 dark:text-neutral-300;
-}
-
-.card-surface {
-  @apply rounded-2xl border border-slate-200 bg-slate-50 dark:border-neutral-800 dark:bg-neutral-900;
-}
-
-.showcase-dialog {
-  padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));
-}
-
-@media (min-width: 1024px) {
-  .showcase-dialog {
-    padding-bottom: 2rem;
+  section[id] {
+    scroll-margin-top: var(--header-height);
   }
 }
 
-.showcase-dialog::backdrop {
-  background-color: rgb(0 0 0 / 0.7);
-  backdrop-filter: blur(4px);
-}
+@layer components {
+  .section-shell {
+    @apply mx-auto w-full max-w-[77rem] px-4 sm:px-8 xl:px-10;
+  }
 
-@supports not (backdrop-filter: blur(4px)) {
-  .showcase-dialog::backdrop {
-    background-color: rgb(0 0 0 / 0.8);
+  .section-title {
+    @apply text-2xl font-semibold text-balance lg:text-3xl;
+  }
+
+  .card-surface {
+    @apply rounded-2xl border border-slate-200 bg-slate-50 dark:border-neutral-800 dark:bg-neutral-900;
+  }
+
+  .text-body {
+    @apply text-slate-700 dark:text-neutral-300;
+  }
+
+  .text-muted {
+    @apply text-slate-600 dark:text-neutral-400;
+  }
+
+  .text-link {
+    @apply inline-flex min-h-11 items-center font-semibold text-blue-600 underline underline-offset-2 transition-colors hover:text-blue-800 active:text-blue-900 dark:text-blue-400 dark:hover:text-blue-300 dark:active:text-blue-200;
   }
 }
 
-.showcase-dialog[open] {
-  animation: showcase-dialog-in 200ms ease-out;
-}
-
-.showcase-dialog[open]::backdrop {
-  animation: showcase-dialog-backdrop-in 200ms ease-out;
-}
-
-@keyframes showcase-dialog-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.75rem) scale(0.98);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes showcase-dialog-backdrop-in {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-:where(a, button, [role='button'], input, textarea, select):focus-visible {
+:where(a, button, summary):focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
-}
-
-@keyframes reveal-up {
-  from {
-    opacity: 0;
-    transform: translateY(1.25rem);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    [data-reveal] {
-      animation: reveal-up linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 85%;
-    }
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -201,6 +128,7 @@ body::before {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
     scroll-behavior: auto !important;
   }
 
@@ -215,4 +143,13 @@ body::before {
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+}
+
+/* The theme button sits above the page wipe, so its icon can turn without being clipped. */
+::view-transition-old(theme-toggle) {
+  display: none;
+}
+
+::view-transition-new(theme-toggle) {
+  animation: none;
 }

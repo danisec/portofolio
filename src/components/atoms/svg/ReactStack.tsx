@@ -2,8 +2,8 @@ function ReactStack({
   $className = '',
   $width = '32',
   $height = '32',
-  $fillColor = '',
-  $strokeColor = '',
+  $fillColor = 'currentColor',
+  $strokeColor = 'currentColor',
 }: {
   $className?: string;
   $width?: string;

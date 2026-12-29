@@ -1,41 +1,40 @@
 import type { Metadata } from 'next';
-import ResumePage from './index';
-import SiteShell from '@/components/organisms/SiteShell';
+import ButtonLink from '@/components/atoms/ButtonLink';
 import { JsonLd } from '@/components/atoms/JsonLd';
+import DocumentIcon from '@/components/atoms/svg/Document';
+import SiteShell from '@/components/organisms/SiteShell';
+import { siteConfig } from '@/lib/site';
 import { breadcrumbSchema } from '@/lib/structured-data';
+import ResumeViewer from './ResumeViewer';
+
+const title = `Resume | ${siteConfig.name}`;
+const description =
+  'Resume of Dani Aprilyanto, full-stack web developer: work experience, projects, education and technical skills. Read it here or download the PDF.';
+const images = [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: siteConfig.title }];
 
 export const metadata: Metadata = {
   title: 'Resume',
-  description:
-    'Full resume of Dani Aprilyanto — Full-Stack Web Developer. Work experience, technical stack, education, and project background in one document.',
+  description,
   alternates: {
     canonical: '/resume',
   },
   openGraph: {
     type: 'profile',
     url: '/resume',
-    title: 'Resume — Dani Aprilyanto',
-    description:
-      'Work experience, technical stack, education, and project background of Dani Aprilyanto.',
-    images: [
-      {
-        url: '/opengraph-image',
-        width: 1200,
-        height: 630,
-        alt: 'Resume — Dani Aprilyanto',
-      },
-    ],
+    siteName: siteConfig.name,
+    title,
+    description,
+    images,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Resume — Dani Aprilyanto',
-    description:
-      'Work experience, technical stack, education, and project background of Dani Aprilyanto.',
-    images: ['/opengraph-image'],
+    title,
+    description,
+    images,
   },
 };
 
-function page() {
+export default function ResumePage() {
   return (
     <SiteShell>
       <JsonLd
@@ -44,9 +43,25 @@ function page() {
           { name: 'Resume', url: '/resume' },
         ])}
       />
-      <ResumePage />
+      <div className="section-shell space-y-8 pt-6 pb-10 xl:pt-12 xl:pb-14">
+        <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+          <div className="flex items-center gap-3">
+            <span aria-hidden="true">
+              <DocumentIcon $className="size-9" />
+            </span>
+            <h1 className="section-title">Resume</h1>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <ButtonLink href={siteConfig.resumePdf} download>
+              Download PDF
+            </ButtonLink>
+            <ButtonLink href={siteConfig.resumePdf} variant="secondary" external>
+              Open in new tab
+            </ButtonLink>
+          </div>
+        </div>
+        <ResumeViewer />
+      </div>
     </SiteShell>
   );
 }
-
-export default page;

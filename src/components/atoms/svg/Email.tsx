@@ -1,4 +1,4 @@
-function Email() {
+function Email({ $className = 'size-6' }: { $className?: string }) {
   return (
     <>
       <svg
@@ -7,7 +7,7 @@ function Email() {
         viewBox="0 0 24 24"
         strokeWidth={1.5}
         stroke="currentColor"
-        className="size-5.5"
+        className={$className}
       >
         <path
           strokeLinecap="round"

@@ -1,85 +1,57 @@
-import Image from 'next/image';
-import clsx from 'clsx';
+import Chip from '@/components/atoms/Chip';
+import LogoTile from '@/components/atoms/LogoTile';
 import GraduationIcon from '@/components/atoms/svg/Graduation';
-import educations from '@/data/educations';
+import CertificatePreview from '@/components/molecules/CertificatePreview';
+import Section from '@/components/molecules/Section';
+import educations, { certificates } from '@/data/educations';
 
 function Education() {
   return (
-    <section id="education" className={clsx(['border-b border-zinc-200 dark:border-zinc-800'])}>
-      <div className={clsx(['section-shell py-10 lg:py-12'])}>
-        <div className={clsx(['mb-8 flex flex-col gap-3'])}>
-          <p className={clsx(['section-eyebrow'])}>Learning and growth</p>
-          <div className={clsx(['flex items-center gap-3'])}>
-            <GraduationIcon $className="h-9 w-9 dark:text-white fill-current" />
-            <h2 className={clsx(['section-title'])}>Education</h2>
-          </div>
-          <p className={clsx(['section-description max-w-3xl'])}>
-            Structured learning that strengthened my engineering fundamentals and frontend delivery
-            capability.
-          </p>
-        </div>
-
-        <div className={clsx(['grid gap-6 lg:grid-cols-2'])}>
-          {educations.map((education) => (
-            <article
-              key={education.id}
-              className={clsx(['card-surface flex h-full flex-col p-5 lg:p-6'])}
-              data-reveal="up"
-            >
-              <div className={clsx(['flex items-start gap-3'])}>
-                <div
-                  className={clsx(
-                    ['flex h-14 w-14 shrink-0 items-center justify-center rounded-xl'],
-                    ['border border-slate-200 bg-white p-2'],
-                    ['dark:border-neutral-700 dark:bg-neutral-800'],
-                  )}
-                >
-                  <Image
-                    src={education.logo}
-                    alt={education.alt}
-                    width={48}
-                    height={48}
-                    className={clsx(['h-full w-full object-contain'])}
-                  />
-                </div>
-
-                <div className={clsx(['min-w-0 space-y-1'])}>
-                  <h3 className={clsx(['text-lg font-semibold lg:text-xl'])}>
-                    {education.institution}
-                  </h3>
-                  <p className={clsx(['text-sm text-slate-700 dark:text-neutral-300'])}>
-                    {education.title} · {education.studyType}
-                    {education.gpa ? ` · GPA ${education.gpa}` : ''}
-                  </p>
-                  <p className={clsx(['text-xs text-slate-500 dark:text-neutral-400'])}>
-                    {education.period}
-                  </p>
+    <Section id="education" title="Education" Icon={GraduationIcon}>
+      <ul className="grid gap-6 md:grid-cols-2">
+        {educations.map((education) => (
+          <li key={education.id} className="card-surface flex flex-col p-4 sm:p-6">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div className="flex gap-3">
+                <LogoTile src={education.logo} alt="" />
+                <div>
+                  <h3 className="text-xl font-semibold">{education.institution}</h3>
+                  <p className="text-body mt-0.5 text-sm">{education.title}</p>
                 </div>
               </div>
+              <Chip>{education.period}</Chip>
+            </div>
+            <p className="text-body mt-4 text-base sm:text-sm">{education.summary}</p>
+            {education.certificate && (
+              <CertificatePreview certificate={education.certificate} className="mt-2 self-start" />
+            )}
+          </li>
+        ))}
+      </ul>
 
-              <p
-                className={clsx([
-                  'mt-4 text-sm leading-relaxed text-slate-700 dark:text-neutral-300',
-                ])}
-              >
-                {education.summary}
+      <h3 id="certificates-title" className="mt-10 mb-4 text-xl font-semibold">
+        Certificates
+      </h3>
+      <ul
+        aria-labelledby="certificates-title"
+        className="card-surface divide-y divide-slate-200 px-4 sm:px-6 dark:divide-neutral-800"
+      >
+        {certificates.map((certificate) => (
+          <li
+            key={certificate.name}
+            className="flex flex-col gap-x-6 pt-3 pb-1 sm:flex-row sm:items-center sm:justify-between sm:py-2"
+          >
+            <div>
+              <p className="font-medium">{certificate.name}</p>
+              <p className="text-muted text-sm">
+                {certificate.issuer}, {certificate.issued}
               </p>
-
-              <ul className={clsx(['mt-4 space-y-2'])}>
-                {education.focusAreas.map((focusArea) => (
-                  <li key={focusArea} className={clsx(['flex items-start gap-2 text-sm'])}>
-                    <span
-                      className={clsx(['mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-500'])}
-                    />
-                    <span>{focusArea}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
+            </div>
+            <CertificatePreview certificate={certificate} className="self-start sm:self-center" />
+          </li>
+        ))}
+      </ul>
+    </Section>
   );
 }
 

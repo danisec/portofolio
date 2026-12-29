@@ -1,16 +1,14 @@
-import clsx from 'clsx';
+import { siteConfig } from '@/lib/site';
 
 function Footer() {
-  const getYear = new Date().getFullYear();
-
   return (
-    <div id="footer" className={clsx(['border-t border-zinc-200 py-4 dark:border-zinc-800'])}>
-      <div className={clsx(['section-shell'])}>
-        <p className={clsx(['text-sm font-medium text-slate-600 dark:text-neutral-400'])}>
-          Copyright &copy; {getYear} Dani Aprilyanto
+    <footer className="border-t border-zinc-200 pb-20 lg:pb-0 dark:border-zinc-800">
+      <div className="section-shell py-5">
+        <p className="text-muted text-sm">
+          &copy; {new Date().getFullYear()} {siteConfig.name}
         </p>
       </div>
-    </div>
+    </footer>
   );
 }
 

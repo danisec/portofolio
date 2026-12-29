@@ -1,3 +1,4 @@
+import type { Project } from '@/data/projects';
 import { siteConfig } from '@/lib/site';
 
 export function personSchema() {
@@ -15,15 +16,21 @@ export function personSchema() {
       addressLocality: 'Tangerang Selatan',
       addressCountry: 'ID',
     },
+    alumniOf: {
+      '@type': 'CollegeOrUniversity',
+      name: 'Universitas Pembangunan Jaya',
+    },
     sameAs: [siteConfig.social.github, siteConfig.social.linkedin],
     knowsAbout: [
       'Laravel',
       'React',
       'Next.js',
       'TypeScript',
+      'Node.js',
       'PostgreSQL',
       'MySQL',
-      'Tailwind CSS',
+      'Docker',
+      'Proxmox',
     ],
   };
 }
@@ -36,6 +43,18 @@ export function websiteSchema() {
     url: siteConfig.url,
     inLanguage: siteConfig.language,
     description: siteConfig.description,
+  };
+}
+
+export function projectSchema(project: Project) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: project.title,
+    description: project.summary,
+    url: `${siteConfig.url}/projects/${project.slug}`,
+    keywords: project.stack.join(', '),
+    creator: { '@type': 'Person', name: siteConfig.name, url: siteConfig.url },
   };
 }
 

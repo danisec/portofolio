@@ -34,7 +34,7 @@ export interface Project {
   built: string[];
   result: string;
   mainShot?: Shot;
-  gallery?: { desktop: Shot; mobile?: Shot };
+  resultShot?: Shot;
 }
 
 const image = (file: string, width: number, height: number, alt: string): Shot => ({
@@ -112,14 +112,12 @@ const projects: Project[] = [
     ],
     result:
       'The platform is live. More than 200 automated test files check each change, and daily database backups are kept for 14 days.',
-    gallery: {
-      desktop: image(
-        'asean-fraud-review',
-        1920,
-        667,
-        'Fraud review page explaining how to read groups of accounts that share an IP address or device',
-      ),
-    },
+    resultShot: image(
+      'asean-fraud-review',
+      1920,
+      667,
+      'Fraud review page explaining how to read groups of accounts that share an IP address or device',
+    ),
   },
   {
     slug: 'nexarta',
@@ -141,15 +139,7 @@ const projects: Project[] = [
     ],
     result:
       'The app is live with subscription billing, several currencies, and English and Indonesian versions. It can be installed on a phone.',
-    gallery: {
-      desktop: nexartaTransactions,
-      mobile: image(
-        'nexarta-transactions-mobile',
-        1170,
-        1240,
-        'NexArta transaction list on a phone with the new receipt at the top',
-      ),
-    },
+    resultShot: nexartaTransactions,
   },
   {
     slug: 'kinerjaplus',
@@ -172,15 +162,7 @@ const projects: Project[] = [
     result:
       'School leaders get a ranking they can explain, and can compare performance across academic periods.',
     mainShot: kinerjaplusComparison,
-    gallery: {
-      desktop: kinerjaplusRanking,
-      mobile: image(
-        'kinerjaplus-ranking-mobile',
-        720,
-        601,
-        'KinerjaPlus redesign: ranking of six sample teachers',
-      ),
-    },
+    resultShot: kinerjaplusRanking,
   },
   {
     slug: 'sim-obe',
@@ -202,9 +184,7 @@ const projects: Project[] = [
     result:
       'Staff no longer calculate outcome scores by hand. Each score lands in a band, from exemplary to unsatisfactory, so reviewers can read it at a glance.',
     mainShot: simObeCourseMap,
-    gallery: {
-      desktop: simObeScores,
-    },
+    resultShot: simObeScores,
   },
   {
     slug: 'e-report-erenos',
@@ -225,20 +205,12 @@ const projects: Project[] = [
     ],
     result: 'Reports export as print-ready A4 PDFs, with no manual compiling.',
     mainShot: eReportPrint,
-    gallery: {
-      desktop: image(
-        'e-report-grades',
-        2304,
-        1440,
-        'E-Report redesign: grade entry with one student below the pass mark highlighted',
-      ),
-      mobile: image(
-        'e-report-grades-mobile',
-        712,
-        654,
-        'E-Report redesign: grade entry with one student below the pass mark highlighted',
-      ),
-    },
+    resultShot: image(
+      'e-report-grades',
+      2304,
+      1440,
+      'E-Report redesign: grade entry with one student below the pass mark highlighted',
+    ),
   },
   {
     slug: 'home-lab',

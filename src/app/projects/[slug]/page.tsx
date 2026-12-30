@@ -62,7 +62,7 @@ function MainVisual({ project }: { project: Project }) {
         <div className="overflow-hidden rounded-2xl md:hidden">
           <ProjectVisual slug={slug} />
         </div>
-        <ProjectScreen desktop={mainShot} preloadOnDesktop className="hidden md:block" />
+        <ProjectScreen shot={mainShot} preloadOnDesktop className="hidden md:block" />
       </>
     );
   }
@@ -164,12 +164,7 @@ export default async function ProjectPage({ params }: PageProps) {
           </div>
         </div>
 
-        {project.gallery && (
-          <ProjectScreen
-            {...project.gallery}
-            className={project.gallery.mobile ? undefined : 'hidden md:block'}
-          />
-        )}
+        {project.resultShot && <ProjectScreen shot={project.resultShot} />}
 
         {project.slug === 'home-lab' && (
           <section>

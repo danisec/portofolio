@@ -1,22 +1,17 @@
-import { getImageProps } from 'next/image';
+import Image, { getImageProps } from 'next/image';
 import type { Shot } from '@/data/projects';
 
-const fullWidth = '(min-width: 80rem) 1152px, calc(100vw - 64px)';
-const desktopMedia = '(min-width: 48rem)';
+// Phones get a file larger than the slot so the small interface text stays sharp when pinch-zoomed.
+const sizes = '(min-width: 80rem) 1152px, (min-width: 48rem) calc(100vw - 64px), 640px';
 
 interface ProjectScreenProps {
-  desktop: Shot;
-  mobile?: Shot;
+  shot: Shot;
   preloadOnDesktop?: boolean;
   className?: string;
 }
 
-function ProjectScreen({ desktop, mobile, preloadOnDesktop, className }: ProjectScreenProps) {
-  const { props: desktopProps } = getImageProps({ ...desktop, sizes: fullWidth });
-  const { props: mobileProps } = getImageProps({
-    ...(mobile ?? desktop),
-    sizes: mobile ? 'calc(100vw - 32px)' : fullWidth,
-  });
+function ProjectScreen({ shot, preloadOnDesktop, className }: ProjectScreenProps) {
+  const { props } = getImageProps({ ...shot, sizes });
 
   return (
     <div className={className}>
@@ -24,26 +19,18 @@ function ProjectScreen({ desktop, mobile, preloadOnDesktop, className }: Project
         <link
           rel="preload"
           as="image"
-          media={desktopMedia}
-          imageSrcSet={desktopProps.srcSet}
-          imageSizes={desktopProps.sizes}
+          media="(min-width: 48rem)"
+          imageSrcSet={props.srcSet}
+          imageSizes={props.sizes}
           fetchPriority="high"
         />
       )}
-      <picture>
-        <source
-          media={desktopMedia}
-          srcSet={desktopProps.srcSet}
-          sizes={desktopProps.sizes}
-          width={desktop.width}
-          height={desktop.height}
-        />
-        {/* eslint-disable-next-line jsx-a11y/alt-text -- alt comes from getImageProps */}
-        <img
-          {...mobileProps}
-          className="h-auto w-full rounded-xl border border-slate-200 md:rounded-2xl dark:border-neutral-700"
-        />
-      </picture>
+      <Image
+        {...shot}
+        alt={shot.alt}
+        sizes={sizes}
+        className="h-auto w-full rounded-xl border border-slate-200 md:rounded-2xl dark:border-neutral-700"
+      />
     </div>
   );
 }

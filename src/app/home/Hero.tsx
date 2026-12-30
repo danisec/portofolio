@@ -81,9 +81,9 @@ function Hero() {
           </div>
         </div>
 
-        <div className="card-surface hidden p-5 xl:block">
+        <div className="card-surface hidden p-5 md:block">
           <h2 className="text-muted text-sm font-medium">Core toolkit</h2>
-          <ul className="mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+          <ul className="mt-3 grid grid-cols-4 gap-x-6 gap-y-3 xl:flex xl:justify-between">
             {coreToolkit.map(({ name, Icon }) => (
               <li key={name} className="flex items-center gap-2 text-sm font-medium">
                 <span aria-hidden="true">

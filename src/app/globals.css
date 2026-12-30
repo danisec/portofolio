@@ -88,7 +88,7 @@ body::before {
 
 @layer components {
   .section-shell {
-    @apply mx-auto w-full max-w-[77rem] px-4 sm:px-8 xl:px-10;
+    @apply mx-auto w-full max-w-[90rem] px-4 sm:px-8 xl:px-10;
   }
 
   .section-title {

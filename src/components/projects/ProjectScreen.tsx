@@ -2,7 +2,8 @@ import Image, { getImageProps } from 'next/image';
 import type { Shot } from '@/data/projects';
 
 // Phones get a file larger than the slot so the small interface text stays sharp when pinch-zoomed.
-const sizes = '(min-width: 80rem) 1152px, (min-width: 48rem) calc(100vw - 64px), 640px';
+const sizes =
+  '(min-width: 103rem) 1360px, (min-width: 80rem) calc(100vw - 288px), (min-width: 48rem) calc(100vw - 64px), 640px';
 
 interface ProjectScreenProps {
   shot: Shot;

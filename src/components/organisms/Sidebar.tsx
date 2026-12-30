@@ -25,10 +25,10 @@ function Sidebar() {
                   href={href}
                   aria-current={isActive ? (id === 'resume' ? 'page' : 'location') : undefined}
                   className={clsx(
-                    'flex min-h-11 items-center gap-3 rounded-xl border px-3 text-sm font-medium transition-colors',
+                    'flex min-h-11 items-center gap-3 rounded-xl border px-3 text-sm transition-colors',
                     isActive
-                      ? 'border-slate-300 bg-slate-200 text-slate-900 dark:border-neutral-700 dark:bg-neutral-800 dark:text-white'
-                      : 'text-muted border-transparent hover:bg-slate-100 hover:text-slate-900 active:bg-slate-200 dark:hover:bg-neutral-900 dark:hover:text-white dark:active:bg-neutral-800',
+                      ? 'border-blue-200 bg-blue-50 font-semibold text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/15 dark:text-blue-300'
+                      : 'text-muted border-transparent font-medium hover:bg-slate-100 hover:text-slate-900 active:bg-slate-200 dark:hover:bg-neutral-900 dark:hover:text-white dark:active:bg-neutral-800',
                   )}
                 >
                   <span aria-hidden="true">
@@ -42,10 +42,12 @@ function Sidebar() {
         </ul>
       </nav>
 
-      <div className="space-y-4 2xl:hidden">
-        <p className="text-muted text-sm font-semibold">Connect</p>
+      <section aria-labelledby="sidebar-connect" className="space-y-4">
+        <p id="sidebar-connect" className="text-muted text-sm font-semibold">
+          Connect
+        </p>
         <SocialLinks />
-      </div>
+      </section>
     </div>
   );
 }

@@ -42,10 +42,12 @@ function Sidebar() {
         </ul>
       </nav>
 
-      <div className="space-y-4 2xl:hidden">
-        <p className="text-muted text-sm font-semibold">Connect</p>
+      <section aria-labelledby="sidebar-connect" className="space-y-4">
+        <p id="sidebar-connect" className="text-muted text-sm font-semibold">
+          Connect
+        </p>
         <SocialLinks />
-      </div>
+      </section>
     </div>
   );
 }
